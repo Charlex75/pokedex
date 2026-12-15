@@ -22,7 +22,6 @@ export async function POST(request) {
     );
   }
 
-  // Comprobar el nombre
   if (!validarNombre(datos?.nombre)) {
     return Response.json(
       { error: "Falta el nombre del Pokémon" },
@@ -30,10 +29,8 @@ export async function POST(request) {
     );
   }
 
-  // Normalizar el nombre
   const nombre = datos.nombre.trim().toLowerCase();
 
-  // Comprobar que el Pokémon existe
   if (!(await obtenerPokemon(nombre))) {
     return Response.json(
       { error: "Ese Pokémon no existe" },
@@ -41,7 +38,6 @@ export async function POST(request) {
     );
   }
 
-  // Evitar duplicados
   if (favoritos.includes(nombre)) {
     return Response.json(
       { error: "El Pokémon ya está en favoritos" },
@@ -49,11 +45,49 @@ export async function POST(request) {
     );
   }
 
-  // Guardar el favorito
   favoritos.push(nombre);
 
   return Response.json(
     { nombre },
     { status: 201 }
+  );
+}
+
+// Quitar un Pokémon de favoritos
+export async function DELETE(request) {
+  let datos;
+
+  try {
+    datos = await request.json();
+  } catch {
+    return Response.json(
+      { error: "JSON no válido" },
+      { status: 400 }
+    );
+  }
+
+  if (!validarNombre(datos?.nombre)) {
+    return Response.json(
+      { error: "Falta el nombre del Pokémon" },
+      { status: 400 }
+    );
+  }
+
+  const nombre = datos.nombre.trim().toLowerCase();
+
+  const posicion = favoritos.indexOf(nombre);
+
+  if (posicion === -1) {
+    return Response.json(
+      { error: "Ese Pokémon no está en favoritos" },
+      { status: 404 }
+    );
+  }
+
+  favoritos.splice(posicion, 1);
+
+  return Response.json(
+    { nombre },
+    { status: 200 }
   );
 }
