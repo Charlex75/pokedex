@@ -1,6 +1,6 @@
 "use client";
 
-export default function Error({ unstable_retry: retry }) {
+export default function Error({ retry }) {
   return (
     <main className="flex-1 p-8 text-center">
       <h1 className="mb-4 text-3xl font-bold">
