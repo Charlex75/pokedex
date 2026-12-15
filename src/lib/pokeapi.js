@@ -11,3 +11,19 @@ export async function obtenerListaPokemon() {
 
   return datos.results;
 }
+
+export async function obtenerPokemon(nombre) {
+  const respuesta = await fetch(
+    `https://pokeapi.co/api/v2/pokemon/${nombre.toLowerCase()}`
+  );
+
+  if (respuesta.status === 404) {
+    return null;
+  }
+
+  if (!respuesta.ok) {
+    throw new Error("No se pudo cargar el Pokémon");
+  }
+
+  return respuesta.json();
+}
