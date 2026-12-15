@@ -12,6 +12,11 @@ export async function obtenerListaPokemon() {
   return datos.results;
 }
 
+// URL de la imagen pequeña de un Pokémon a partir de su número
+export function urlSprite(id) {
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+}
+
 export async function obtenerPokemon(nombre) {
   const respuesta = await fetch(
     `https://pokeapi.co/api/v2/pokemon/${nombre.toLowerCase()}`

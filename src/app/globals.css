@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
-/* Conecta la fuente Geist (cargada con next/font en layout.js) con la clase font-sans */
+/* Tokens del proyecto: generan clases como bg-pokedex o text-pokedex-oscuro */
 @theme inline {
   --font-sans: var(--font-geist-sans);
+
+  /* Rojo de la Pokédex y su versión oscura para hover */
+  --color-pokedex: #dc0a2d;
+  --color-pokedex-oscuro: #a10721;
+
+  /* Azul de la lente de la Pokédex */
+  --color-lente: #38bdf8;
+}
+
+@layer base {
+  /* Foco visible al navegar con teclado en toda la página */
+  :focus-visible {
+    outline: 3px solid var(--color-lente);
+    outline-offset: 2px;
+  }
 }

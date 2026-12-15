@@ -21,16 +21,16 @@ export default function RootLayout({ children }) {
       lang="es"
       className={`${geistSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-zinc-100 text-zinc-900">
         <Cabecera />
 
         {children}
 
-        <footer className="border-t border-gray-200 p-4 text-center text-sm">
+        <footer className="border-t-4 border-pokedex bg-zinc-900 p-4 text-center text-sm text-zinc-300">
           Datos de{" "}
           <a
             href="https://pokeapi.co"
-            className="text-blue-600 underline"
+            className="font-semibold text-white underline underline-offset-4 hover:text-lente"
           >
             PokéAPI
           </a>

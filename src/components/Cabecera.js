@@ -2,17 +2,22 @@ import Link from "next/link";
 
 export default function Cabecera() {
   return (
-    <header className="border-b border-gray-200 bg-white">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="/" className="text-2xl font-bold text-gray-900">
+    <header className="bg-pokedex text-white shadow-md">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-3 text-2xl font-bold">
+          {/* Lente azul de la Pokédex (decorativa) */}
+          <span
+            aria-hidden="true"
+            className="size-8 rounded-full border-4 border-white bg-lente shadow-inner"
+          />
           Pokédex
         </Link>
 
         <Link
           href="/favoritos"
-          className="text-gray-700 hover:text-blue-600"
+          className="rounded-full bg-white/15 px-4 py-2 font-semibold hover:bg-white/25"
         >
-          Favoritos
+          ★ Favoritos
         </Link>
       </nav>
     </header>
